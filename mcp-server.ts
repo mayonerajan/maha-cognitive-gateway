@@ -165,15 +165,6 @@ app.post("/mcp/messages", verifyAgentToken, async (req: Request, res: Response) 
 });
 
 // ==========================================
-// 4. THE START COMMAND
-// ==========================================
-const PORT = process.env.PORT || 3000;
-httpServer.listen(PORT, () => {
-  console.log(`Maha OS Gateway + WebSocket Relay active on port ${PORT}`);
-  console.log(`Manifest live at http://localhost:${PORT}/llms.txt`);
-});
-
-// ==========================================
 // 5. REST API FOR CUSTOM GPT (OPENAI)
 // ==========================================
 // We add express.json() here specifically to parse the payload from OpenAI
@@ -201,3 +192,13 @@ app.post("/api/intervene", verifyAgentToken, express.json(), (req: Request, res:
     res.status(500).json({ error: "Internal Server Error" });
   }
 });
+
+// ==========================================
+// 4. THE START COMMAND
+// ==========================================
+const PORT = process.env.PORT || 3000;
+httpServer.listen(PORT, () => {
+  console.log(`Maha OS Gateway + WebSocket Relay active on port ${PORT}`);
+  console.log(`Manifest live at http://localhost:${PORT}/llms.txt`);
+});
+
